@@ -1,0 +1,11 @@
+project: savantenvs/libcanard
+target: fuzz_rx
+
+cmds:
+  - cmd: /mayhem/build-mayhem/fuzz_rx
+    libfuzzer: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_rx/testsuite

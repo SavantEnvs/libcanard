@@ -1,0 +1,11 @@
+project: savantenvs/libcanard
+target: fuzz_roundtrip
+
+cmds:
+  - cmd: /mayhem/build-mayhem/fuzz_roundtrip
+    libfuzzer: true
+    timeout: 5
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_roundtrip/testsuite
